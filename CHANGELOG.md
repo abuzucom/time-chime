@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Headings parenthesize the release date. The house style bans the spaced hyphen.
 
+## [0.16.1] (2026-12-31)
+
+### Fixed
+
+- Accept a commit SHA without a version comment in
+  `scripts/check-action-pins.mjs --fix`. The fixer looked up the SHA as a tag
+  name. The lookup failed the weekly pin workflow on six references that
+  already hold a commit SHA. The fixer lists each such reference and
+  continues. The check mode still reports the missing comment.
+
 ## [0.16.0] (2026-11-27)
 
 ### Added

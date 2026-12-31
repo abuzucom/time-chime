@@ -100,6 +100,7 @@ function runFix() {
   const files = listWorkflowFiles();
   let fixedCount = 0;
   let failedCount = 0;
+  let commitPinCount = 0;
 
   for (const filePath of files) {
     const violations = findViolations(filePath);
@@ -107,6 +108,12 @@ function runFix() {
 
     const lines = readFileSync(filePath, "utf8").split(/\r?\n/);
     for (const v of violations) {
+      // A commit SHA is not a tag name. A tag lookup for it always fails.
+      if (FULL_SHA.test(v.ref)) {
+        console.log(`already pinned, no version comment: ${v.value} (${filePath}:${v.line})`);
+        commitPinCount += 1;
+        continue;
+      }
       let sha;
       try {
         sha = resolveShaForRef(v.actionPath, v.ref);
@@ -130,7 +137,7 @@ function runFix() {
     writeFileSync(filePath, lines.join("\n"));
   }
 
-  if (fixedCount === 0 && failedCount === 0) {
+  if (fixedCount === 0 && failedCount === 0 && commitPinCount === 0) {
     console.log("all GitHub Actions references are already pinned to commit SHAs");
   }
   return failedCount > 0 ? 1 : 0;
