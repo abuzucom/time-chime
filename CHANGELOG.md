@@ -6,7 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Headings parenthesize the release date. The house style bans the spaced hyphen.
 
-## [0.16.2] (2026-12-31)
+## [0.16.3] (2026-12-31)
+
+### Added
+
+- Add `tests/test_lockfile_security_floors.py` to keep every resolved copy
+  of `seroval`, `vite`, and `cross-spawn` in `bun.lock` at or above its
+  patched release.
 
 ### Fixed
 
@@ -24,6 +30,14 @@ Headings parenthesize the release date. The house style bans the spaced hyphen.
 
 - Reduce the ZAP baseline job to `contents: read` and set
   `persist-credentials: false` on its checkout step.
+- Override `seroval` from 1.6.7 to 1.6.11 for GHSA-97r2-qh9m-474h,
+  GHSA-wp97-x4hv-qvhp, GHSA-7rv5-mrxv-xcr9, GHSA-9wx9-5pv9-3349, and
+  GHSA-f86p-h4j2-7qgj.
+- Bump `vite` from 8.3.3 to 8.3.7 for GHSA-p4f5-76q4-ffq7 (critical code
+  execution through a network-exposed development server).
+- Override `cross-spawn` from 7.0.6 to 7.1.2 for GHSA-ghv9-86vm-4v8m,
+  GHSA-m6qr-m48x-3xhh, and GHSA-w3gc-668g-rf8f. Release 7.1.1 clears all
+  three. Release 7.1.2 repairs a batch file path regression in 7.1.1.
 
 ## [0.16.0] (2026-11-27)
 
