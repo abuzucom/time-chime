@@ -9,7 +9,7 @@ LOCKFILE_PATH = ROOT / "bun.lock"
 # A resolved entry reads `"<key>": ["<name>@<version>", ...]`. The key of a
 # nested copy differs from its name. The pattern reads the resolved name.
 RESOLVED_ENTRY_PATTERN = re.compile(r'(?m)^    "[^"\n]+": \["([^"\n]+)@(\d+)\.(\d+)\.(\d+)[^"\n]*"')
-# Each floor is the first release that clears every cited advisory.
+# Each floor clears every cited advisory.
 PATCHED_VERSION_FLOORS = {
     # GHSA-97r2-qh9m-474h, GHSA-wp97-x4hv-qvhp, GHSA-7rv5-mrxv-xcr9,
     # GHSA-9wx9-5pv9-3349, GHSA-f86p-h4j2-7qgj.
@@ -17,7 +17,8 @@ PATCHED_VERSION_FLOORS = {
     # GHSA-p4f5-76q4-ffq7: code execution through an exposed dev server.
     "vite": (8, 3, 7),
     # GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f.
-    "cross-spawn": (7, 1, 1),
+    # 7.1.1 clears all three. 7.1.2 repairs its batch file path regression.
+    "cross-spawn": (7, 1, 2),
 }
 
 
