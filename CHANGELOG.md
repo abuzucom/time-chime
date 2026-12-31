@@ -6,7 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Headings parenthesize the release date. The house style bans the spaced hyphen.
 
-## [0.16.1] (2026-12-31)
+## [0.16.2] (2026-12-31)
 
 ### Fixed
 
@@ -15,6 +15,15 @@ Headings parenthesize the release date. The house style bans the spaced hyphen.
   name. The lookup failed the weekly pin workflow on six references that
   already hold a commit SHA. Both modes print a note for each such reference
   and exit 0. A mutable tag still fails the check mode.
+- Keep the ZAP baseline results on the workflow run. The job pushed the
+  refreshed `docs/COMPLIANCE.md` to `main`. The organization ruleset requires
+  a pull request for that branch. The job writes the results to the run
+  summary and commits nothing.
+
+### Security
+
+- Reduce the ZAP baseline job to `contents: read` and set
+  `persist-credentials: false` on its checkout step.
 
 ## [0.16.0] (2026-11-27)
 
