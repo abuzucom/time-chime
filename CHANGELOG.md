@@ -11,10 +11,10 @@ Headings parenthesize the release date. The house style bans the spaced hyphen.
 ### Fixed
 
 - Accept a commit SHA without a version comment in
-  `scripts/check-action-pins.mjs --fix`. The fixer looked up the SHA as a tag
+  `scripts/check-action-pins.mjs`. The `--fix` mode looked up the SHA as a tag
   name. The lookup failed the weekly pin workflow on six references that
-  already hold a commit SHA. The fixer lists each such reference and
-  continues. The check mode still reports the missing comment.
+  already hold a commit SHA. Both modes print a note for each such reference
+  and exit 0. A mutable tag still fails the check mode.
 
 ## [0.16.0] (2026-11-27)
 

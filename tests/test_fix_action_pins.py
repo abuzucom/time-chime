@@ -31,6 +31,8 @@ class FixActionPinsTest(unittest.TestCase):
         self.fixer = self.base / "project" / "scripts" / FIXER.name
         self.fixer.parent.mkdir()
         shutil.copyfile(FIXER, self.fixer)
+        # A Git hook sets GIT_DIR and related variables for its child
+        # processes. Those values redirect the test commands.
         inherited = {
             name: value for name, value in os.environ.items()
             if not name.startswith("GIT_")
@@ -82,6 +84,22 @@ class FixActionPinsTest(unittest.TestCase):
         self.assertEqual(
             self.workflow.read_text(encoding="utf-8"),
             f"      - uses: {reference}\n")
+
+    def test_check_accepts_uncommented_commit(self):
+        """The check mode notes a commit pin without a version comment."""
+        reference = f"example/action@{self.commit}"
+        self._fix(reference)
+        result = self._run(NODE, str(self.fixer))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(f"note: no version comment: {reference}", result.stdout)
+
+    def test_check_rejects_tag(self):
+        """The check mode fails on a mutable tag."""
+        self.workflow.write_text(
+            "      - uses: example/action@v1.2.3\n", encoding="utf-8")
+        result = self._run(NODE, str(self.fixer))
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("example/action@v1.2.3", result.stderr)
 
     def test_tag_resolves_beside_commit(self):
         """A commit pin does not stop the fixer from pinning a tag."""
