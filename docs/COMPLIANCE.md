@@ -136,15 +136,16 @@ to what the repo provides:
 A weekly [OWASP ZAP baseline](https://www.zaproxy.org/docs/docker/baseline-scan/)
 runs against the published site via the workflow
 [`.github/workflows/zap-baseline.yml`](../.github/workflows/zap-baseline.yml).
-The workflow rewrites the block below with the outcome of the most recent run
-(schedule: Mondays 06:00 UTC; also triggerable on demand). Full HTML/JSON/MD
-reports are attached to the workflow run as artifacts and, when the scan finds
-anything, opened as a tracking issue.
+The schedule is Mondays 06:00 UTC. The workflow also runs on demand. Each run
+shows its results in the run summary. Full HTML/JSON/MD reports are attached to
+the workflow run as artifacts and, when the scan finds anything, opened as a
+tracking issue. The workflow fills the block below for the run summary only and
+commits no change to this file.
 
 <!-- ZAP-BASELINE:START -->
 
-_No scan recorded yet. Trigger `.github/workflows/zap-baseline.yml` from the
-Actions tab to populate this block._
+_See the run summary of the latest `.github/workflows/zap-baseline.yml` run in
+the Actions tab._
 <!-- ZAP-BASELINE:END -->
 
 ## Dependency remediation SLA
