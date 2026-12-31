@@ -23,15 +23,21 @@ class FixActionPinsTest(unittest.TestCase):
         """Create a workflow tree and one tagged local action repository."""
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        self.base = Path(temporary.name)
+        # The fixer runs only when its real path equals the invoked path. The
+        # macOS temporary directory sits behind a symlink.
+        self.base = Path(temporary.name).resolve()
         self.workflow = self.base / "project" / ".github" / "workflows" / "ci.yml"
         self.workflow.parent.mkdir(parents=True)
         self.fixer = self.base / "project" / "scripts" / FIXER.name
         self.fixer.parent.mkdir()
         shutil.copyfile(FIXER, self.fixer)
+        inherited = {
+            name: value for name, value in os.environ.items()
+            if not name.startswith("GIT_")
+        }
         # The insteadOf rule sends github.com lookups to local repositories.
         self.environment = {
-            **os.environ,
+            **inherited,
             "GIT_CONFIG_GLOBAL": os.devnull,
             "GIT_CONFIG_NOSYSTEM": "1",
             "GIT_CONFIG_COUNT": "1",
