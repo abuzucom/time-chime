@@ -102,7 +102,7 @@ No authentication surface. Same rationale as A01.
 
 - Client emits **no** telemetry, analytics, or error reporting by design (GDPR / CCPA / TDPSA posture).
 - Server-side CSP violations flow to `console.error` as structured JSON, surfacing in `wrangler tail` / Cloudflare Logpush without a cross-tenant storage dependency (`src/routes/api/public/csp-report.tsx`).
-- Weekly OWASP ZAP baseline scan against the published site: `.github/workflows/zap-baseline.yml`; results in [`docs/COMPLIANCE.md`](./COMPLIANCE.md).
+- Weekly OWASP ZAP baseline scan against the published site: `.github/workflows/zap-baseline.yml`; results in each run summary.
 
 Residual risk: log **retention** and **alerting** are operator responsibilities.
 `docs/OPERATIONS.md` documents the recommended edge-layer configuration.

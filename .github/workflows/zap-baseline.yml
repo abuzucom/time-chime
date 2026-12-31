@@ -21,11 +21,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
-      contents: write # commit the updated compliance report
+      contents: read # read the scan policy and the report script
       issues: write # ZAP action opens/updates a tracking issue on findings
     steps:
-      # persist-credentials: true: this job pushes the updated compliance report (Rule 11 exception).
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Resolve target URL
         id: target
@@ -52,22 +53,14 @@ jobs:
           fail_action: false # never fail the workflow; policy in rules.tsv decides
           allow_issue_writing: true
 
-      - name: Update docs/COMPLIANCE.md
+      # The organization requires a pull request for every change to main. The
+      # job keeps its results on the run and pushes no commit.
+      - name: Add results to the run summary
         env:
           TARGET_URL: ${{ steps.target.outputs.url }}
           REPORT_JSON: report_json.json
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: node scripts/update-zap-report.mjs
-
-      - name: Commit updated compliance report
-        if: github.event_name != 'pull_request'
         run: |
-          if git diff --quiet -- docs/COMPLIANCE.md; then
-            echo "No changes to docs/COMPLIANCE.md"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/COMPLIANCE.md
-          git commit -m "chore(security): refresh ZAP baseline scan results"
-          git push
+          node scripts/update-zap-report.mjs
+          sed -n '/<!-- ZAP-BASELINE:START -->/,/<!-- ZAP-BASELINE:END -->/p' \
+            docs/COMPLIANCE.md >> "$GITHUB_STEP_SUMMARY"
