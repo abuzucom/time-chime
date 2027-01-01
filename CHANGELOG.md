@@ -6,6 +6,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Headings parenthesize the release date. The house style bans the spaced hyphen.
 
+## [0.16.4] (2027-01-01)
+
+### Added
+
+- Add `tests/test_lockfile_release_lines.py` to keep every resolved copy of
+  six transitive packages in `bun.lock` at or above the patched version of
+  its major line.
+
+### Security
+
+- Refresh six transitive packages in `bun.lock` within the declared ranges.
+  Each former version carried a high advisory:
+  - `brace-expansion` 1.1.16 to 1.1.22, 2.1.2 to 2.1.8, and 5.0.7 to 5.1.6
+  - `browserslist` 4.28.5 to 4.30.0
+  - `es-toolkit` 1.49.0 to 1.54.0
+  - `fast-uri` 3.1.3 to 3.1.9
+  - `js-yaml` 4.3.0 to 4.3.3
+  - `source-map-js` 1.2.1 to 1.3.0
+
 ## [0.16.3] (2026-12-31)
 
 ### Added
