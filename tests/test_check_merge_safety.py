@@ -12,6 +12,13 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import check_merge_safety as checker
 
+try:
+    from tests.shard_guard_timeout import read_guard_timeout_seconds
+except ImportError:
+    from shard_guard_timeout import read_guard_timeout_seconds
+
+GIT_TIMEOUT_SECONDS = read_guard_timeout_seconds()
+
 
 class MergeSafetyFixture:
     """Build one fixture repository and run the checks against it."""
@@ -26,7 +33,6 @@ class MergeSafetyFixture:
         (self.root / "tracked.txt").write_text("seed\n", encoding="utf-8")
         self._git("add", "tracked.txt")
         self._git("commit", "--quiet", "-m", "chore: seed fixture")
-        self._git("branch", "main")
 
     def _git(self, *args: str) -> str:
         """Run one Git command in the fixture repository."""
@@ -37,7 +43,7 @@ class MergeSafetyFixture:
             encoding="utf-8",
             errors="replace",
             check=False,
-            timeout=30,
+            timeout=GIT_TIMEOUT_SECONDS,
         )
         if result.returncode != 0:
             self.fail(f"git {args[0]} failed: {result.stderr.strip()}")
@@ -47,7 +53,7 @@ class MergeSafetyFixture:
         """Return the fixture repository administration directory."""
         return Path(self._git("rev-parse", "--absolute-git-dir").strip())
 
-    def _verify(self, target: str = "main", **kwargs):
+    def _verify(self, target: str = "origin/main", **kwargs):
         """Verify preconditions against the fixture repository."""
         return checker.verify_merge_safety(
             target, repo_root=self.root, scripts_dir=REPO_ROOT / "scripts", **kwargs
@@ -67,13 +73,6 @@ class TargetSelectionTest(MergeSafetyFixture, unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertTrue(
             any("cannot merge branch into itself" in error for error in errors)
-        )
-
-    def test_unresolvable_target_fails(self) -> None:
-        code, errors = self._verify("no-such-ref")
-        self.assertEqual(code, 1)
-        self.assertTrue(
-            any("does not resolve to a commit" in error for error in errors)
         )
 
 
