@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
  * Validates that every third-party GitHub Action referenced from
- * .github/workflows/*.yml is pinned to a full commit SHA with a trailing
- * `# vX.Y.Z`-style comment, instead of a mutable tag (`@v4`) that can be
- * silently moved to point at different code.
+ * .github/workflows/*.yml is pinned to a full commit SHA instead of a
+ * mutable tag (`@v4`) that can be silently moved to point at different code.
+ * A pin without a trailing `# vX.Y.Z`-style comment gets a note. The note
+ * does not fail the run, because a version can sit in a nearby comment.
  *
  * Usage:
  *   node scripts/check-action-pins.mjs         # check only, exits 1 on violations
@@ -48,9 +49,10 @@ function parseActionRef(value) {
   return { actionPath: value.slice(0, at), ref: value.slice(at + 1) };
 }
 
-function findViolations(filePath) {
+// Returns every reference that lacks a full commit SHA or a version comment.
+function findIncompletePins(filePath) {
   const lines = readFileSync(filePath, "utf8").split(/\r?\n/);
-  const violations = [];
+  const incompletePins = [];
   lines.forEach((line, index) => {
     const match = line.match(USES_LINE);
     if (!match) return;
@@ -58,10 +60,21 @@ function findViolations(filePath) {
     if (!parsed) return;
     const pinned = FULL_SHA.test(parsed.ref) && VERSION_COMMENT.test(match[3]);
     if (!pinned) {
-      violations.push({ filePath, line: index + 1, value: match[2], ...parsed });
+      incompletePins.push({ filePath, line: index + 1, value: match[2], ...parsed });
     }
   });
-  return violations;
+  return incompletePins;
+}
+
+function findViolations(filePath) {
+  return findIncompletePins(filePath).filter((pin) => !FULL_SHA.test(pin.ref));
+}
+
+function reportMissingComments(files) {
+  const commitPins = files.flatMap(findIncompletePins).filter((pin) => FULL_SHA.test(pin.ref));
+  for (const pin of commitPins) {
+    console.log(`note: no version comment: ${pin.value} (${pin.filePath}:${pin.line})`);
+  }
 }
 
 // Resolves `ref` (a tag name - the only kind of mutable ref this repo's
@@ -83,7 +96,9 @@ function resolveShaForRef(actionPath, ref) {
 }
 
 function runCheck() {
-  const violations = listWorkflowFiles().flatMap(findViolations);
+  const files = listWorkflowFiles();
+  reportMissingComments(files);
+  const violations = files.flatMap(findViolations);
   if (violations.length === 0) {
     console.log("all GitHub Actions references are pinned to commit SHAs");
     return 0;
@@ -101,6 +116,7 @@ function runFix() {
   let fixedCount = 0;
   let failedCount = 0;
 
+  reportMissingComments(files);
   for (const filePath of files) {
     const violations = findViolations(filePath);
     if (violations.length === 0) continue;
