@@ -6,10 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Headings parenthesize the release date. The house style bans the spaced hyphen.
 
-## [0.16.4] (2027-01-01)
+## [0.16.5] (2027-01-01)
 
 ### Added
 
+- Add a Roadmap section to the README. It links the task index in the GitHub
+  issues.
 - Add `tests/test_lockfile_release_lines.py` to keep every resolved copy of
   six transitive packages in `bun.lock` at or above the patched version of
   its major line.
