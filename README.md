@@ -439,6 +439,11 @@ ZAP baseline.
 
 ---
 
+## Roadmap
+
+The roadmap lives in GitHub issues. The [task index](https://github.com/abuzucom/time-chime/issues/120) shows
+which tasks can start now.
+
 ## Contributing
 
 Issues and pull requests are welcome. Please read `CONTRIBUTING.md` and
