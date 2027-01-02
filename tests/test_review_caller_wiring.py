@@ -23,10 +23,11 @@ REVIEW_WORKFLOWS = (
     LABEL_CALLER,
 )
 
-PERSONAS_COMMIT = "1649e5c9710fd85d6cca12006e344af27a5404a6"
+PERSONAS_COMMIT = "e66cbfd223eecf1172cb9bcefe9e4f8038acb631"
 PERSONAS_TARGETS = {
     "foucault": "abuzucom/agents-personas/.github/workflows/foucault-security-review.yml",
     "euler": "abuzucom/agents-personas/.github/workflows/euler-quality-review.yml",
+    "freeman": "abuzucom/agents-personas/.github/workflows/freeman-tests-review.yml",
     "generay": "abuzucom/agents-personas/.github/workflows/generay-time-review.yml",
     "adorno": "abuzucom/agents-personas/.github/workflows/adorno-ui-review.yml",
     "havel": "abuzucom/agents-personas/.github/workflows/havel-privacy-review.yml",
@@ -69,9 +70,9 @@ class PersonaPinTest(unittest.TestCase):
         """Verify that each caller names the pinned wrapper commit."""
         expected = {
             SECURITY_CALLER: ["foucault"],
-            QUALITY_CALLER: ["euler"],
+            QUALITY_CALLER: ["euler", "freeman"],
             GENERAY_CALLER: ["generay"],
-            LABEL_CALLER: ["adorno", "havel"],
+            LABEL_CALLER: ["adorno", "generay", "havel"],
         }
         for path, personas in expected.items():
             with self.subTest(path=path.name):
@@ -119,12 +120,13 @@ class SecurityCallerTest(unittest.TestCase):
     def test_review_job_withholds_fork_reviews(self):
         """Verify that a fork pull request receives no provider key."""
         spec = reusable_jobs(SECURITY_CALLER)["review"]
-        self.assertFalse(spec["with"]["fork_review"])
+        # The wrapper input defaults to false. The caller must not turn it on.
+        self.assertFalse(spec["with"].get("fork_review", False))
 
     def test_resolver_requires_open_pull(self):
         """Verify that a merged head starts no review."""
         text = SECURITY_CALLER.read_text(encoding="utf-8")
-        self.assertIn('pullRequest.state === "open"', text)
+        self.assertIn('pullRequest.state !== "closed"', text)
 
 
 class QualityCallerTest(unittest.TestCase):

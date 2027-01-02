@@ -8,7 +8,7 @@ from scripts import check_compliance_tree as checker
 
 ROOT = Path(__file__).resolve().parent.parent
 WORKFLOW = ROOT / ".github" / "workflows" / "immutable-conflict-check.yml"
-CURRENT = "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
+CURRENT = "actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
 TEMPLATE = "actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
 UNAPPROVED = "actions/setup-python@" + ("1" * 40)
 

@@ -15,6 +15,9 @@ Headings parenthesize the release date. The house style bans the spaced hyphen.
 - Review pull requests with `abuzucom/agents-personas` v1.19.1. The foucault,
   euler, and freeman reviews run on every pull request. The adorno, generay,
   and havel reviews run on a label.
+- Skip a merged pull request in `security-review-pr.yml` again.
+- Update the review wiring tests for the `abuzucom/agents-personas` v1.19.1
+  callers and the Python pin.
 
 ### Added
 

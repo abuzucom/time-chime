@@ -63,11 +63,12 @@ jobs:
             const candidates = pullRequests.filter((pullRequest) =>
               pullRequest.base?.repo?.full_name?.toLowerCase() ===
               baseRepository.toLowerCase() &&
-              pullRequest.head?.sha?.toLowerCase() === headSha.toLowerCase()
+              pullRequest.head?.sha?.toLowerCase() === headSha.toLowerCase() &&
+              pullRequest.state !== "closed"
             );
             if (candidates.length !== 1) {
               core.setFailed(
-                `expected one pull request for workflow run head, found ${candidates.length}`,
+                `expected one open pull request for workflow run head, found ${candidates.length}`,
               );
               return;
             }
