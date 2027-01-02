@@ -21,6 +21,8 @@ Headings parenthesize the release date. The house style bans the spaced hyphen.
 
 ### Added
 
+- Add a Roadmap section to the README. It links the task index in the GitHub
+  issues.
 - Add `tests/test_lockfile_release_lines.py` to keep every resolved copy of
   six transitive packages in `bun.lock` at or above the patched version of
   its major line.
