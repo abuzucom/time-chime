@@ -1,16 +1,44 @@
 # Template drift
 
-Local differences from the `abuzucom/agents` template. `DRIFT.md` defines the
-record categories. Upstream adopter records live in `abuzucom/agents/adopters/`.
-This file holds the adopting-repository side for `time-chime`.
+This file records local differences from the `abuzucom/agents` template.
+The template revision is `122dbc77eb2f087285ae5fbed471e8c2a13a8ca0` (v2.92.0).
 
-The adopted template revision is upstream commit
-`fc821061d0d6064ea2d4227b324470cffe487676` (2.51.0). The canonical policy
-file is the upstream `AGENTS.md` from that revision. The repository declines
-no upstream rule. Rule 12 covers non-root containers, and the repository ships
-no container file. The matching check never fires.
+## Taken
 
-## Records
+Everything that the sections below do not list. That includes the policy with
+its copies, `scripts/`, `hooks/`, `skills/`, `tests/`, `broker/`,
+`integrations/pi/`, the client settings, and five policy workflows.
+
+## Declined
+
+- `release.yml`, `scripts/release.py`, and
+  `hooks/workflow-scripts.local.txt`. These files serve the source repository.
+- `docs/agent-policy/source-orientation.md`, `docs/gate-threat-model.md`,
+  `docs/review-read-check-coverage.md`, `docs/codeql-triage.md`,
+  `policy-digests.json`, `DRIFT.md`, and `adopters/`.
+- `LICENSE`, `SECURITY.md`, `CHANGELOG.md`, `README.md`, and the `.github`
+  templates as copies. A license needs its own decision.
+- The test modules that read a declined file: `test_release_*`,
+  `test_policy_size_report_*`,
+  `test_policy_marker_names`, and `test_source_publishing_scripts`.
+
+## Current drift
+
+- `Makefile`, `sync-check.yml`, and `scripts/check_agent_prose_gate.py` name
+  the prose files of this repository.
+- `.gitattributes`, `.claudeignore`, `.editorconfig`, and `.gitignore` hold
+  the local entries after the template entries.
+- `security-review-pr.yml` requires an open pull request.
+- `hook-coverage-baseline.json` is the template file. The tool refuses to
+  write a baseline as root.
+- The review callers pin `abuzucom/agents-personas` v1.19.1 at
+  `e66cbfd223eecf1172cb9bcefe9e4f8038acb631`.
+  The template pins 1.6.2.
+
+## Records from earlier updates
+
+These records predate v2.92.0. Git history holds the full earlier file.
+The release replaced every template file that these records call changed.
 
 1. The repository facts live in `docs/orientation.md`. The short orientation
    that the synchronized copies carry lives in `docs/project-orientation.md`.
@@ -87,7 +115,7 @@ no container file. The matching check never fires.
     `docs/agent-policy/source-orientation.md`. The template test requires that
     source repository file.
 
-## Known environment limits
+### Known environment limits
 
 Five upstream tests create a symbolic link in a temporary directory. A
 Windows account without the symlink privilege fails those fixtures with

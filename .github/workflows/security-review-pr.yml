@@ -9,6 +9,7 @@ name: security-review-pr
 # request cannot edit the reviewer. The engine publishes a skipped
 # "foucault / security" check for a fork pull request and withholds the
 # provider key from it.
+
 on:
   workflow_run:
     workflows: [Immutable Compliance]
@@ -44,7 +45,7 @@ jobs:
           script: |
             const workflowRun = context.payload.workflow_run;
             const headSha = workflowRun?.head_sha;
-            if (!/^[0-9a-f]{40}$/.test(headSha || "")) {
+            if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(headSha || "")) {
               core.setFailed("workflow run head SHA is invalid");
               return;
             }
@@ -61,9 +62,9 @@ jobs:
             const baseRepository = `${context.repo.owner}/${context.repo.repo}`;
             const candidates = pullRequests.filter((pullRequest) =>
               pullRequest.base?.repo?.full_name?.toLowerCase() ===
-                baseRepository.toLowerCase() &&
+              baseRepository.toLowerCase() &&
               pullRequest.head?.sha?.toLowerCase() === headSha.toLowerCase() &&
-              pullRequest.state === "open"
+              pullRequest.state !== "closed"
             );
             if (candidates.length !== 1) {
               core.setFailed(
@@ -137,14 +138,13 @@ jobs:
       checks: write
       contents: read
       pull-requests: write
-    # agents-personas 1.0.0. Keep the uses: pin and personas_ref on the same
+    # agents-personas 1.19.1. Keep the uses: pin and personas_ref on the same
     # commit.
-    uses: abuzucom/agents-personas/.github/workflows/foucault-security-review.yml@1649e5c9710fd85d6cca12006e344af27a5404a6
+    uses: abuzucom/agents-personas/.github/workflows/foucault-security-review.yml@e66cbfd223eecf1172cb9bcefe9e4f8038acb631
     with:
-      personas_ref: "1649e5c9710fd85d6cca12006e344af27a5404a6"
+      personas_ref: "e66cbfd223eecf1172cb9bcefe9e4f8038acb631"
       pr_comment: true
       fail_on_block: true
-      fork_review: false
       pr_number: ${{ needs.resolve-pr.outputs.pr_number }}
       base_sha: ${{ needs.resolve-pr.outputs.base_sha }}
       head_sha: ${{ needs.resolve-pr.outputs.head_sha }}

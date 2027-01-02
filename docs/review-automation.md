@@ -100,11 +100,11 @@ Apply the secret first. Without it every review fails before a verdict.
 - The provider receives the policy and the review envelope. The provider
   receives no repository token.
 - Any workflow token with `checks: write` can write a check run name. A
-  branch workflow can therefore post a passing check run that hides a
+  branch workflow can post a passing check run that hides a
   blocking verdict. The ruleset that requires human review for changes under
   `.github/workflows/` closes that path.
 - A same-repository branch can read repository secrets. The `OLLAMA_API_KEY`
-  repository secret therefore reaches any contributor who can push a
+  repository secret reaches any contributor who can push a
   branch.
 - The label caller runs `pull_request_target`. The file
   `.compliance-tree-exemptions.json` on the base branch reviews it. The

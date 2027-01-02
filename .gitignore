@@ -65,3 +65,7 @@ coverage.xml
 # scripts/check_forbidden_paths.py blocks any commit that stages a path below them.
 .scratch/
 .worktrees/
+
+# Local zones of the agents gate set. They never belong in commits.
+.gate-staging/
+.comment-drafts/

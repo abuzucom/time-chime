@@ -251,7 +251,7 @@ background-playback path.
 ### Shared `AudioContext`
 
 Browsers hard-cap concurrent `AudioContext` instances (Chromium's ceiling
-is 6). Every voice, phrase, and easter-egg melody therefore routes through
+is 6). Every voice, phrase, and easter-egg melody routes through
 a single lazily-constructed, module-level context in
 `src/lib/chimes/audio.ts`:
 

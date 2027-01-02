@@ -6,7 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Headings parenthesize the release date. The house style bans the spaced hyphen.
 
-## [0.16.5] (2027-01-01)
+## [0.17.0] (2027-01-01)
+
+### Changed
+- Adopt `abuzucom/agents` v2.92.0. The set covers the policy, its copies,
+  the hooks, the checkers, the skills, the policy tests, and five workflows.
+  `docs/template-drift.md` lists the local differences.
+- Review pull requests with `abuzucom/agents-personas` v1.19.1. The foucault,
+  euler, and freeman reviews run on every pull request. The adorno, generay,
+  and havel reviews run on a label.
+- Skip a merged pull request in `security-review-pr.yml` again.
+- Update the review wiring tests for the `abuzucom/agents-personas` v1.19.1
+  callers and the Python pin.
 
 ### Added
 
